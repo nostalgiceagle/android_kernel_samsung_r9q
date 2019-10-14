@@ -1291,19 +1291,12 @@ static inline int perf_allow_kernel(struct perf_event_attr *attr)
 	return security_perf_event_open(attr, PERF_SECURITY_KERNEL);
 }
 
-static inline int perf_allow_cpu(struct perf_event *event)
+static inline int perf_allow_cpu(struct perf_event_attr *attr)
 {
-	if (sysctl_perf_event_paranoid > 0 && !is_kernel_event(event) &&
-		!capable(CAP_SYS_ADMIN)) {
+	if (sysctl_perf_event_paranoid > 0 && !capable(CAP_SYS_ADMIN))
 		return -EACCES;
-	}
 
-	/*
-	 * Bypass the system call security check if the
-	 * event creation is from the kernel
-	 */
-	return is_kernel_event(event) ? 0 :
-		security_perf_event_open(&event->attr, PERF_SECURITY_CPU);
+	return security_perf_event_open(attr, PERF_SECURITY_CPU);
 }
 
 static inline int perf_allow_tracepoint(struct perf_event_attr *attr)
