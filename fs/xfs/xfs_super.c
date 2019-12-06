@@ -109,7 +109,6 @@ static const match_table_t tokens = {
 	{Opt_err,	NULL},
 };
 
-
 STATIC int
 suffix_kstrtoint(const substring_t *s, unsigned int base, int *res)
 {
@@ -425,6 +424,10 @@ done:
 
 	return 0;
 }
+
+static const struct fs_parameter_description xfs_fs_parameters = {
+	.specs		= xfs_param_specs,
+};
 
 struct proc_xfs_info {
 	uint64_t	flag;
