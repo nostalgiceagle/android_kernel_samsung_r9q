@@ -206,7 +206,7 @@ static struct bpf_map *dev_map_alloc(union bpf_attr *attr)
 static void dev_map_free(struct bpf_map *map)
 {
 	struct bpf_dtab *dtab = container_of(map, struct bpf_dtab, map);
-	u32 i;
+	int i;
 
 	/* At this point bpf_prog->aux->refcnt == 0 and this map->refcnt == 0,
 	 * so the programs (can be more than one that used this map) were
@@ -227,14 +227,6 @@ static void dev_map_free(struct bpf_map *map)
 
 	/* Make sure prior __dev_map_entry_free() have completed. */
 	rcu_barrier();
-
-	if (dtab->map.map_type == BPF_MAP_TYPE_DEVMAP_HASH) {
-		for (i = 0; i < dtab->n_buckets; i++) {
-			struct bpf_dtab_netdev *dev;
-			struct hlist_head *head;
-			struct hlist_node *next;
-
-			head = dev_map_index_hash(dtab, i);
 
 	if (dtab->map.map_type == BPF_MAP_TYPE_DEVMAP_HASH) {
 		for (i = 0; i < dtab->n_buckets; i++) {
