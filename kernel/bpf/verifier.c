@@ -4347,6 +4347,8 @@ static int do_refine_retval_range(struct bpf_verifier_env *env,
 	ret_reg->smin_value = S32_MIN;
 	ret_reg->smax_value = -1;
 
+	ret_reg->smax_value = meta->msize_max_value;
+	ret_reg->s32_max_value = meta->msize_max_value;
 	__reg_deduce_bounds(ret_reg);
 	__reg_bound_offset(ret_reg);
 	__update_reg_bounds(ret_reg);
