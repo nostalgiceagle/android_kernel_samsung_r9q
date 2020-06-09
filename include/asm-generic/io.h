@@ -942,11 +942,23 @@ static inline void *phys_to_virt(unsigned long address)
 #define ioremap_uc ioremap_uc
 static inline void __iomem *ioremap_uc(phys_addr_t offset, size_t size)
 {
-	return NULL;
+        return NULL;
 }
 #endif
 
-#else /* !CONFIG_MMU */
+#elif defined(CONFIG_GENERIC_IOREMAP)
+
+#include <linux/pgtable.h>
+
+void __iomem *ioremap_prot(phys_addr_t addr, size_t size, unsigned long prot);
+void iounmap(volatile void __iomem *addr);
+
+static inline void __iomem *ioremap(phys_addr_t addr, size_t size)
+{
+        return ioremap_prot(addr, size, PAGE_KERNEL);
+}
+
+#else /* !CONFIG_MMU && !CONFIG_GENERIC_IOREMAP */
 
 /*
  * Change "struct page" to physical address.
@@ -959,26 +971,26 @@ static inline void __iomem *ioremap_uc(phys_addr_t offset, size_t size)
 #define ioremap ioremap
 static inline void __iomem *ioremap(phys_addr_t offset, size_t size)
 {
-	return (void __iomem *)(unsigned long)offset;
+        return (void __iomem *)(unsigned long)offset;
 }
 #endif
 
 #ifndef iounmap
 #define iounmap iounmap
-
 static inline void iounmap(void __iomem *addr)
 {
 }
 #endif
-#endif /* CONFIG_MMU */
+
 #ifndef ioremap_nocache
-void __iomem *ioremap(phys_addr_t phys_addr, size_t size);
 #define ioremap_nocache ioremap_nocache
 static inline void __iomem *ioremap_nocache(phys_addr_t offset, size_t size)
 {
-	return ioremap(offset, size);
+        return ioremap(offset, size);
 }
 #endif
+
+#endif /* CONFIG_MMU */
 
 #ifndef ioremap_uc
 #define ioremap_uc ioremap_uc

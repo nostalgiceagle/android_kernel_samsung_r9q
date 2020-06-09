@@ -24,7 +24,9 @@
 #include <asm/msr.h>
 #include <asm/vmx.h>
 #include <asm/paravirt.h>
-#include <asm/pgtable.h>
+#include <asm/alternative.h>
+#include <linux/pgtable.h>
+#include <asm/set_memory.h>
 #include <asm/intel-family.h>
 #include <asm/e820/api.h>
 #include <asm/hypervisor.h>
