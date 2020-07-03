@@ -593,7 +593,7 @@ static void cake_update_flowkeys(struct flow_keys *keys,
 	bool rev = !skb->_nfct;
 
 	if (skb_protocol(skb, true) != htons(ETH_P_IP))
-		return;
+		return false;
 
 	if (!nf_ct_get_tuple_skb(&tuple, skb))
 		return;
