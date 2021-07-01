@@ -19,6 +19,8 @@
 #include <linux/mmc/pm.h>
 #include <linux/dma-direction.h>
 #include <linux/ipc_logging.h>
+#include <linux/keyslot-manager.h>
+#include <linux/android_kabi.h>
 
 struct mmc_ios {
 	unsigned int	clock;			/* clock rate */
@@ -204,6 +206,9 @@ struct mmc_host_ops {
 #if defined(CONFIG_SDC_QTI)
 	int     (*notify_load)(struct mmc_host *host, enum mmc_load);
 #endif
+
+	ANDROID_KABI_RESERVE(1);
+	ANDROID_KABI_RESERVE(2);
 };
 
 struct mmc_cqe_ops {
@@ -257,6 +262,9 @@ struct mmc_cqe_ops {
 	void	(*cqe_crypto_update_queue)(struct mmc_host *host,
 					struct request_queue *queue);
 #endif
+
+	ANDROID_KABI_RESERVE(1);
+	ANDROID_KABI_RESERVE(2);
 };
 
 struct mmc_async_req {
@@ -611,6 +619,9 @@ struct mmc_host {
 #endif
 	int (*sdcard_uevent)(struct mmc_card *card);
 #endif
+
+	ANDROID_KABI_RESERVE(1);
+	ANDROID_KABI_RESERVE(2);
 
 	unsigned long		private[0] ____cacheline_aligned;
 };

@@ -17,6 +17,8 @@
 #include <linux/leds.h>
 #include <linux/interrupt.h>
 #include <linux/ratelimit.h>
+#include <linux/android_kabi.h>
+
 #include <linux/mmc/host.h>
 
 /*
@@ -618,6 +620,8 @@ struct sdhci_host {
 	ktime_t data_start_time;
 	struct ratelimit_state dbg_dump_rs;
 #endif
+	ANDROID_KABI_RESERVE(1);
+
 	unsigned long private[0] ____cacheline_aligned;
 };
 
@@ -666,6 +670,8 @@ struct sdhci_ops {
 	void    (*dump_vendor_regs)(struct sdhci_host *host);
 	int     (*notify_load)(struct sdhci_host *host, enum mmc_load state);
 #endif
+
+	ANDROID_KABI_RESERVE(1);
 };
 
 #ifdef CONFIG_MMC_SDHCI_IO_ACCESSORS

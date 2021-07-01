@@ -22,6 +22,7 @@
 #include <linux/dma-fence.h>
 #include <linux/dma-buf-ref.h>
 #include <linux/wait.h>
+#include <linux/android_kabi.h>
 
 struct device;
 struct dma_buf;
@@ -348,6 +349,9 @@ struct dma_buf_ops {
 	 * will be populated with the buffer's flags.
 	 */
 	int (*get_flags)(struct dma_buf *dmabuf, unsigned long *flags);
+
+	ANDROID_KABI_RESERVE(1);
+	ANDROID_KABI_RESERVE(2);
 };
 
 /**
@@ -421,6 +425,20 @@ struct dma_buf {
 
 		__poll_t active;
 	} cb_excl, cb_shared;
+
+
+#ifdef CONFIG_DMABUF_SYSFS_STATS
+        /* for sysfs stats */
+        struct dma_buf_sysfs_entry {
+                struct kobject kobj;
+                struct dma_buf *dmabuf;
+                unsigned int attachment_uid;
+                struct kset *attach_stats_kset;
+        } *sysfs_entry;
+#endif
+
+        ANDROID_KABI_RESERVE(1);
+        ANDROID_KABI_RESERVE(2);
 };
 
 /**
@@ -464,6 +482,16 @@ struct dma_buf_attachment {
 	enum dma_data_direction dir;
 	void *priv;
 	unsigned long dma_map_attrs;
+#ifdef CONFIG_DMABUF_SYSFS_STATS
+	/* for sysfs stats */
+	struct dma_buf_attach_sysfs_entry {
+		struct kobject kobj;
+		unsigned int map_counter;
+	} *sysfs_entry;
+#endif
+
+	ANDROID_KABI_RESERVE(1);
+	ANDROID_KABI_RESERVE(2);
 };
 
 /**
@@ -487,6 +515,9 @@ struct dma_buf_export_info {
 	int flags;
 	struct dma_resv *resv;
 	void *priv;
+
+	ANDROID_KABI_RESERVE(1);
+	ANDROID_KABI_RESERVE(2);
 };
 
 /**
