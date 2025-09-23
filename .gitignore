@@ -1,0 +1,13 @@
+.patch
+patch
+patch1
+patch*
+*.o
+patches/*
+out/*
+*.commit
+*.diff
+*.orig
+*.rej
+commit*
+commit
