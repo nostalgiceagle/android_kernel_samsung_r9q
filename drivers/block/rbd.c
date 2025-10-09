@@ -853,25 +853,6 @@ static match_table_t rbd_opts_tokens = {
 	{Opt_err, NULL}
 };
 
-static const struct fs_parameter_spec rbd_param_specs[] = {
-	fsparam_u32	("alloc_size",			Opt_alloc_size),
-	fsparam_flag	("exclusive",			Opt_exclusive),
-	fsparam_flag	("lock_on_read",		Opt_lock_on_read),
-	fsparam_u32	("lock_timeout",		Opt_lock_timeout),
-	fsparam_flag	("notrim",			Opt_notrim),
-	fsparam_string	("_pool_ns",			Opt_pool_ns),
-	fsparam_u32	("queue_depth",			Opt_queue_depth),
-	fsparam_flag	("read_only",			Opt_read_only),
-	fsparam_flag	("read_write",			Opt_read_write),
-	fsparam_flag	("ro",				Opt_read_only),
-	fsparam_flag	("rw",				Opt_read_write),
-	{}
-};
-
-static const struct fs_parameter_description rbd_parameters = {
-	.specs		= rbd_param_specs,
-};
-
 struct rbd_options {
 	int	queue_depth;
 	int	alloc_size;

@@ -90,6 +90,7 @@ static const struct fs_parameter_enum afs_param_enums[] = {
 };
 
 static const struct fs_parameter_description afs_fs_parameters = {
+	.name		= "kAFS",
 	.specs		= afs_param_specs,
 	.enums		= afs_param_enums,
 };

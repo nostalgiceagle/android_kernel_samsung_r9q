@@ -3406,6 +3406,7 @@ static const struct fs_parameter_enum shmem_param_enums[] = {
 };
 
 const struct fs_parameter_description shmem_fs_parameters = {
+	.name		= "tmpfs",
 	.specs		= shmem_param_specs,
 	.enums		= shmem_param_enums,
 };

@@ -214,55 +214,6 @@ static match_table_t fsopt_tokens = {
 	{-1, NULL}
 };
 
-enum ceph_recover_session_mode {
-	ceph_recover_session_no,
-	ceph_recover_session_clean
-};
-
-static const struct constant_table ceph_param_recover[] = {
-	{ "no",		ceph_recover_session_no },
-	{ "clean",	ceph_recover_session_clean },
-	{}
-};
-
-static const struct fs_parameter_spec ceph_mount_param_specs[] = {
-	fsparam_flag_no ("acl",				Opt_acl),
-	fsparam_flag_no ("asyncreaddir",		Opt_asyncreaddir),
-	fsparam_s32	("caps_max",			Opt_caps_max),
-	fsparam_u32	("caps_wanted_delay_max",	Opt_caps_wanted_delay_max),
-	fsparam_u32	("caps_wanted_delay_min",	Opt_caps_wanted_delay_min),
-	fsparam_u32	("write_congestion_kb",		Opt_congestion_kb),
-	fsparam_flag_no ("copyfrom",			Opt_copyfrom),
-	fsparam_flag_no ("dcache",			Opt_dcache),
-	fsparam_flag_no ("dirstat",			Opt_dirstat),
-	__fsparam	(fs_param_is_string, "fsc",	Opt_fscache,
-			 fs_param_neg_with_no | fs_param_v_optional, NULL),
-	fsparam_flag_no ("ino32",			Opt_ino32),
-	fsparam_string	("mds_namespace",		Opt_mds_namespace),
-	fsparam_flag_no ("poolperm",			Opt_poolperm),
-	fsparam_flag_no ("quotadf",			Opt_quotadf),
-	fsparam_u32	("rasize",			Opt_rasize),
-	fsparam_flag_no ("rbytes",			Opt_rbytes),
-	fsparam_u32	("readdir_max_bytes",		Opt_readdir_max_bytes),
-	fsparam_u32	("readdir_max_entries",		Opt_readdir_max_entries),
-	fsparam_enum	("recover_session",		Opt_recover_session, ceph_param_recover),
-	fsparam_flag_no ("require_active_mds",		Opt_require_active_mds),
-	fsparam_u32	("rsize",			Opt_rsize),
-	fsparam_string	("snapdirname",			Opt_snapdirname),
-	fsparam_string	("source",			Opt_source),
-	fsparam_u32	("wsize",			Opt_wsize),
-	{}
-};
-
-static const struct fs_parameter_description ceph_mount_parameters = {
-	.specs          = ceph_mount_param_specs,
-};
-
-struct ceph_parse_opts_ctx {
-	struct ceph_options		*copts;
-	struct ceph_mount_options	*opts;
-};
-
 /*
  * Remove adjacent slashes and then the trailing slash, unless it is
  * the only remaining character.
